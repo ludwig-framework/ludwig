@@ -16,22 +16,24 @@ class TestCLI:
     def test_version(self):
         """Test ludwig version command."""
         result = subprocess.run(
-            ["python", "-m", "ludwig.cli", "version"],
+            [sys.executable, "-m", "ludwig.cli", "version"],
             capture_output=True,
             text=True,
+            check=True,
         )
-        assert "Ludwig" in result.stdout or result.returncode == 0
+        assert "Ludwig" in result.stdout
     
     def test_new_project_basic(self):
         """Test creating basic project."""
         with tempfile.TemporaryDirectory() as tmpdir:
             project_path = os.path.join(tmpdir, "test-project")
             
-            result = subprocess.run(
-                ["python", "-m", "ludwig.cli", "new", project_path, "--template", "basic"],
+            subprocess.run(
+                [sys.executable, "-m", "ludwig.cli", "new", project_path, "--template", "basic"],
                 capture_output=True,
                 text=True,
                 cwd=tmpdir,
+                check=True,
             )
             
             # Check app.py created
@@ -44,11 +46,12 @@ class TestCLI:
         with tempfile.TemporaryDirectory() as tmpdir:
             project_path = os.path.join(tmpdir, "api-project")
             
-            result = subprocess.run(
-                ["python", "-m", "ludwig.cli", "new", project_path, "--template", "api"],
+            subprocess.run(
+                [sys.executable, "-m", "ludwig.cli", "new", project_path, "--template", "api"],
                 capture_output=True,
                 text=True,
                 cwd=tmpdir,
+                check=True,
             )
             
             assert os.path.exists(os.path.join(project_path, "app.py"))
@@ -64,11 +67,12 @@ class TestCLI:
         with tempfile.TemporaryDirectory() as tmpdir:
             project_path = os.path.join(tmpdir, "robot-project")
             
-            result = subprocess.run(
-                ["python", "-m", "ludwig.cli", "new", project_path, "--template", "robot"],
+            subprocess.run(
+                [sys.executable, "-m", "ludwig.cli", "new", project_path, "--template", "robot"],
                 capture_output=True,
                 text=True,
                 cwd=tmpdir,
+                check=True,
             )
             
             assert os.path.exists(os.path.join(project_path, "app.py"))
