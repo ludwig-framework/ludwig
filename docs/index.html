@@ -749,6 +749,13 @@
       padding: 12px 20px;
       font-family: var(--font-mono);
       font-size: 14px;
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+
+    .install-row > span:not(.ps) {
+      min-width: 0;
+      overflow-wrap: anywhere;
     }
 
     .install-row .ps {
@@ -1241,11 +1248,12 @@ pump = <span class="fn">Pin</span>(<span class="str">25</span>, output=<span cla
     <div class="container">
       <div class="install-cta fade-up">
         <h2>Two commands away.</h2>
+        <p>Install from GitHub before the first PyPI release (Git required).</p>
         <div class="install-commands">
           <div class="install-row">
             <span class="ps">$</span>
-            <span>pip install ludwig</span>
-            <button class="copy-btn" onclick="copyText('pip install ludwig', this)" aria-label="Copy install command">
+            <span>python -m pip install &quot;ludwig-framework @ git+https://github.com/ludwig-framework/ludwig.git@main&quot;</span>
+            <button class="copy-btn" onclick="copyText('python -m pip install &quot;ludwig-framework @ git+https://github.com/ludwig-framework/ludwig.git@main&quot;', this)" aria-label="Copy install command">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
             </button>
           </div>

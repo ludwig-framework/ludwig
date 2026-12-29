@@ -100,7 +100,8 @@ def create_project(name: str, template: str):
     
     # Write requirements.txt
     with open(os.path.join(name, "requirements.txt"), "w") as f:
-        f.write("ludwig\n")
+        # Until the distribution is published on PyPI, install from the source repository.
+        f.write("ludwig-framework @ git+https://github.com/ludwig-framework/ludwig.git@main\n")
         
         # Add template-specific requirements
         if template in ("assistant", "vision", "chatbot"):

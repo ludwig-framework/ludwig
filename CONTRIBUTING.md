@@ -14,7 +14,7 @@ source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-The PyPI project named `ludwig` is a **different** machine-learning toolkit. Install this framework from GitHub (or an editable checkout) until a distinct package name is published.
+The PyPI project named `ludwig` is a **different** machine-learning toolkit. The distribution is named `ludwig-framework`; install this framework from GitHub (or an editable checkout) until its first PyPI release.
 
 ## Running Tests
 

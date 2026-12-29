@@ -14,7 +14,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - CLI template compile tests
 
 ### Changed
-- Install docs use GitHub/source; `pip install ludwig` is a different PyPI project
+- Use `ludwig-framework` as the distribution name while keeping the `ludwig` import and CLI. Until publication, the docs and generated requirements use the GitHub source to avoid installing an unrelated package.
 - CONTRIBUTING.md rewritten for the v2 Python API (removed leftover DSL guide)
 - CI fails on pytest and on critical Ruff rules instead of `|| true`
 - Arduino hardware table no longer claims unreleased I2C/SPI support

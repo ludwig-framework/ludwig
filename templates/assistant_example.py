@@ -1,6 +1,6 @@
 """
 Voice Assistant Example
-Requires: pip install ludwig[ai]
+Requires: python -m pip install "ludwig-framework[ai] @ git+https://github.com/ludwig-framework/ludwig.git@main"
 Set OPENAI_API_KEY environment variable.
 """
 

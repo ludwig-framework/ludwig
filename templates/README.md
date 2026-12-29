@@ -72,7 +72,7 @@ python assistant_example.py
 
 ### Computer Vision
 ```bash
-pip install ludwig[vision]
+python -m pip install "ludwig-framework[vision] @ git+https://github.com/ludwig-framework/ludwig.git@main"
 python vision_example.py
 ```
 
@@ -82,6 +82,6 @@ These examples run in simulation mode on desktop. On Raspberry Pi or ESP32, they
 
 ```bash
 # On Raspberry Pi
-pip install ludwig[pi]
+python -m pip install "ludwig-framework[pi] @ git+https://github.com/ludwig-framework/ludwig.git@main"
 python robot_car.py  # Now controls real motors!
 ```

@@ -1,6 +1,6 @@
 """
 Computer Vision Example
-Requires: pip install ludwig[vision]
+Requires: python -m pip install "ludwig-framework[vision] @ git+https://github.com/ludwig-framework/ludwig.git@main"
 """
 
 from ludwig.ai import Vision
