@@ -24,6 +24,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - LED templates passed unsupported `Light` kwargs
 - `App.at("sunset")` compared the word sunset to `HH:MM`
 - `ludwig run` no longer shells out via `os.system`
+- Static URL prefixes match whole path segments (`/static` no longer matches `/staticfoo`), and percent-encoded file names are decoded
+
+### Security
+- `Web.static()` no longer serves files outside the static directory via `../`, encoded traversal, or symlinks
+- Unhandled exceptions are logged, and their text is returned to clients only when debug is on
 
 ## [2.0.0] - 2025-03-21
 

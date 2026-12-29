@@ -5,10 +5,14 @@ Ludwig Web - Simple HTTP server and routing
 from typing import Any, Callable, Optional, Union
 from dataclasses import dataclass
 from http.server import HTTPServer, BaseHTTPRequestHandler
-from urllib.parse import urlparse, parse_qs
+from urllib.parse import urlparse, parse_qs, unquote
 import json
+import logging
 import re
 import os
+
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -84,6 +88,7 @@ class Web:
         self._routes: dict[str, tuple[str, Callable]] = {}
         self._static_dirs: dict[str, str] = {}
         self._middleware: list[Callable] = []
+        self._debug = False  # Set by run(); exposes error details to clients
         
         # Import existing routes if provided
         if routes:
@@ -155,16 +160,23 @@ class Web:
         parsed = urlparse(path)
         query = parse_qs(parsed.query)
         
-        # Check static files
+        # Check static files. Decode exactly once, before any path checks.
+        url_path = unquote(parsed.path)
         for url_prefix, dir_path in self._static_dirs.items():
-            if parsed.path.startswith(url_prefix):
-                file_path = parsed.path[len(url_prefix):]
-                full_path = os.path.join(dir_path, file_path.lstrip("/"))
+            relative = self._match_static_prefix(url_path, url_prefix)
+            if relative is None:
+                continue
+            try:
+                full_path = self._resolve_static(dir_path, relative)
+                if full_path is None:
+                    return Response(body="Not Found", status=404)
                 if os.path.isfile(full_path):
                     with open(full_path, "rb") as f:
                         content = f.read()
                     content_type = self._guess_type(full_path)
                     return Response(body=content, content_type=content_type)
+            except Exception as e:
+                return self._error_response(e, method, parsed.path)
         
         # Find route
         handler, params = self._find_route(method, parsed.path)
@@ -197,11 +209,33 @@ class Web:
                 return html_response(str(result))
                 
         except Exception as e:
-            return Response(
-                body=json.dumps({"error": str(e)}),
-                status=500,
-                content_type="application/json"
-            )
+            return self._error_response(e, method, parsed.path)
+    
+    def _error_response(self, error: Exception, method: str, path: str) -> Response:
+        """Log an unhandled exception and build a 500 that hides it unless debugging."""
+        logger.error("Unhandled error: %s %r", method, path, exc_info=error)
+        message = str(error) if self._debug else "Internal Server Error"
+        return json_response({"error": message}, status=500)
+    
+    @staticmethod
+    def _match_static_prefix(path: str, url_prefix: str) -> Optional[str]:
+        """Return the path below url_prefix, or None if it is not under it."""
+        prefix = url_prefix.rstrip("/")
+        if path == prefix or path.startswith(prefix + "/"):
+            return path[len(prefix):].lstrip("/")
+        return None
+    
+    @staticmethod
+    def _resolve_static(dir_path: str, relative: str) -> Optional[str]:
+        """Resolve a file below dir_path, or None if it escapes the directory."""
+        try:
+            root = os.path.realpath(dir_path)
+            full_path = os.path.realpath(os.path.join(root, relative))
+            if os.path.commonpath([root, full_path]) == root:
+                return full_path
+        except ValueError:
+            pass  # Null byte in the path, or a different drive on Windows
+        return None
     
     def _guess_type(self, path: str) -> str:
         """Guess content type from file extension."""
@@ -220,7 +254,11 @@ class Web:
         return types.get(ext, "application/octet-stream")
     
     def run(self, host: str = "0.0.0.0", port: int = 8000, debug: bool = False, reload: bool = False):
-        """Start the web server."""
+        """Start the web server.
+        
+        With debug on, 500 responses include the exception message.
+        """
+        self._debug = debug
         if reload:
             self._run_with_reload(host, port, debug)
         else:
