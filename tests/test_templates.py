@@ -1,9 +1,11 @@
+
 """Compile CLI templates and cover the APIs they use."""
 
 import ast
-import os
+import builtins
 import subprocess
-import tempfile
+
+import pytest
 
 from ludwig.ai import Assistant
 from ludwig.cli import create_project
@@ -24,20 +26,54 @@ def test_all_cli_templates_parse():
         ast.parse(code)
 
 
-def test_generated_projects_parse():
-    with tempfile.TemporaryDirectory() as tmpdir:
-        for template in (
-            "basic",
-            "api",
-            "chatbot",
-            "door-lock",
-            "led",
-            "weather-station",
-        ):
-            path = os.path.join(tmpdir, template)
-            create_project(path, template)
-            with open(os.path.join(path, "app.py")) as f:
-                ast.parse(f.read())
+@pytest.mark.parametrize(
+    "template",
+    [
+        "basic",
+        "api",
+        "web",
+        "robot",
+        "alarm",
+        "smart-home",
+        "garden",
+        "assistant",
+        "vision",
+        "dashboard",
+        "chatbot",
+        "weather-station",
+        "door-lock",
+        "led",
+    ],
+)
+def test_generated_projects_parse(tmp_path, template, monkeypatch):
+    original_open = builtins.open
+
+    def utf8_open(*args, **kwargs):
+        mode = args[1] if len(args) > 1 else kwargs.get("mode", "r")
+        if "w" in mode and "encoding" not in kwargs and len(args) <= 3:
+            kwargs["encoding"] = "utf-8"
+        return original_open(*args, **kwargs)
+
+    monkeypatch.setattr(builtins, "open", utf8_open)
+
+    project_path = tmp_path / template
+    create_project(str(project_path), template)
+
+    app_path = project_path / "app.py"
+    readme_path = project_path / "README.md"
+    requirements_path = project_path / "requirements.txt"
+
+    assert app_path.is_file(), f"{template} did not generate app.py"
+    assert readme_path.is_file(), f"{template} did not generate README.md"
+    assert requirements_path.is_file(), (
+        f"{template} did not generate requirements.txt"
+    )
+
+    app_code = app_path.read_text(encoding="utf-8")
+    readme_path.read_text(encoding="utf-8")
+    requirements_path.read_text(encoding="utf-8")
+
+    ast.parse(app_code)
 
 
 def test_assistant_ask_alias():
