@@ -48,7 +48,13 @@ app.run()
 
 ### Install from GitHub
 
-The name `ludwig` on PyPI belongs to a different project (a declarative ML toolkit). Install this framework from source:
+The Python distribution is named `ludwig-framework`; the import (`import ludwig`) and CLI (`ludwig`) are unchanged. The name `ludwig` on PyPI belongs to a different project. Until Ludwig Framework is published on PyPI, install directly from GitHub (requires Git):
+
+```bash
+python -m pip install "ludwig-framework @ git+https://github.com/ludwig-framework/ludwig.git@main"
+```
+
+For development, install from a checkout:
 
 ```bash
 git clone https://github.com/ludwig-framework/ludwig.git

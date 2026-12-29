@@ -75,3 +75,18 @@ class TestCLI:
             with open(os.path.join(project_path, "app.py")) as f:
                 content = f.read()
                 assert "Robot" in content
+
+
+def test_generated_requirements_point_to_ludwig_framework(tmp_path):
+    from ludwig.cli import create_project
+
+    for template in ("basic", "api", "assistant", "vision", "chatbot"):
+        project = tmp_path / template
+        create_project(str(project), template)
+        requirements = (project / "requirements.txt").read_text().splitlines()
+        assert requirements[0] == (
+            "ludwig-framework @ git+https://github.com/ludwig-framework/ludwig.git@main"
+        )
+        assert "ludwig" not in requirements
+        if template in ("assistant", "vision", "chatbot"):
+            assert "openai" in requirements

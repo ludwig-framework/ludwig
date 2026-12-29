@@ -6,10 +6,10 @@ Build voice assistants, computer vision systems, and intelligent automation with
 
 ```bash
 # Voice assistant
-pip install ludwig[ai]
+python -m pip install "ludwig-framework[ai] @ git+https://github.com/ludwig-framework/ludwig.git@main"
 
 # Computer vision
-pip install ludwig[vision]
+python -m pip install "ludwig-framework[vision] @ git+https://github.com/ludwig-framework/ludwig.git@main"
 ```
 
 ## Voice Assistant

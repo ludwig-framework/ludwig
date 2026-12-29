@@ -185,22 +185,23 @@ tr:hover td{background:var(--sb-hover)}
 <p>Ludwig is a Python framework for building web APIs, IoT systems, and AI applications with one consistent, zero-dependency core.</p>
 
 <h2 id="install">Installation</h2>
+<p>The distribution is <code>ludwig-framework</code>. Install from GitHub until its first PyPI release (Git required). The Python import and CLI are still <code>ludwig</code>.</p>
 <div class="code-block">
   <div class="code-bar"><span class="tdot" style="background:#ff5f57"></span><span class="tdot" style="background:#febc2e"></span><span class="tdot" style="background:#28c840"></span><span>terminal</span></div>
   <pre><span class="c"># Core framework (zero dependencies)</span>
-<span class="m">$</span> pip install ludwig
+<span class="m">$</span> python -m pip install "ludwig-framework @ git+https://github.com/ludwig-framework/ludwig.git@main"
 
 <span class="c"># With AI features</span>
-<span class="m">$</span> pip install ludwig[ai]
+<span class="m">$</span> python -m pip install "ludwig-framework[ai] @ git+https://github.com/ludwig-framework/ludwig.git@main"
 
 <span class="c"># With computer vision</span>
-<span class="m">$</span> pip install ludwig[vision]
+<span class="m">$</span> python -m pip install "ludwig-framework[vision] @ git+https://github.com/ludwig-framework/ludwig.git@main"
 
 <span class="c"># With Raspberry Pi GPIO</span>
-<span class="m">$</span> pip install ludwig[pi]
+<span class="m">$</span> python -m pip install "ludwig-framework[pi] @ git+https://github.com/ludwig-framework/ludwig.git@main"
 
 <span class="c"># Everything</span>
-<span class="m">$</span> pip install ludwig[all]</pre>
+<span class="m">$</span> python -m pip install "ludwig-framework[all] @ git+https://github.com/ludwig-framework/ludwig.git@main"</pre>
 </div>
 
 <h2 id="quickstart">Quick Start</h2>
@@ -564,7 +565,7 @@ garden.<span class="f">run</span>()</pre>
      ════════════════════════════════════════════════════ -->
 
 <h2 id="ai">AI Overview</h2>
-<p>Ludwig's AI modules provide voice assistants, computer vision, and natural language automation. Install with <code>pip install ludwig[ai]</code> or <code>ludwig[vision]</code>.</p>
+<p>Ludwig's AI modules provide voice assistants, computer vision, and natural language automation. Install with <code>python -m pip install "ludwig-framework[ai] @ git+https://github.com/ludwig-framework/ludwig.git@main"</code> or use the <code>vision</code> extra.</p>
 
 <h3 id="ai-assistant">Voice Assistant</h3>
 <div class="code-block">

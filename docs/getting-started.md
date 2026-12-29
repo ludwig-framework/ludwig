@@ -6,7 +6,13 @@ Ludwig is a Python framework for building Web APIs, IoT systems, and AI applicat
 
 ### From GitHub
 
-The PyPI package named `ludwig` is a different project. Install this framework from source:
+The Python distribution is named `ludwig-framework`; the import and CLI remain `ludwig`. The package named `ludwig` on PyPI is a different project. Until the first PyPI release, install from GitHub (requires Git):
+
+```bash
+python -m pip install "ludwig-framework @ git+https://github.com/ludwig-framework/ludwig.git@main"
+```
+
+For local development:
 
 ```bash
 git clone https://github.com/ludwig-framework/ludwig.git
