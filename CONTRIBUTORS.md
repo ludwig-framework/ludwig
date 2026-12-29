@@ -1,115 +1,47 @@
 # Contributors
 
-Thanks to everyone who has contributed to Ludwig.
+Thank you to everyone who helps make Ludwig better. Whether you fix a bug,
+improve a guide, test on a new platform, or report an issue, your work matters.
 
-## Maintainers
+## Maintainer
 
-- **NanaBright** - Creator & Lead Maintainer
+- [@NanaBright](https://github.com/NanaBright) — creator and lead maintainer.
 
-## Contributors
+## Community contributors
 
-Contributors will be listed here as they join the project.
+Listed by their first accepted pull request, with links to the contributions:
 
-## How to Contribute
+| Contributor | Contribution |
+| --- | --- |
+| [@ayushkli86](https://github.com/ayushkli86) | Modernized the Ruff lint configuration ([#16](https://github.com/ludwig-framework/ludwig/pull/16)). |
+| [@rajatkolhapure](https://github.com/rajatkolhapure) | Made CLI tests use the active Python interpreter and fail on subprocess errors ([#18](https://github.com/ludwig-framework/ludwig/pull/18)). |
+| [@abhiii04-25](https://github.com/abhiii04-25) | Fixed a Windows console-encoding error and added a regression test ([#20](https://github.com/ludwig-framework/ludwig/pull/20)). |
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-- Improve README, guides, or API docs
-- Add examples or tutorials
-- Fix typos and improve clarity
+This list recognizes accepted contributions, including pull requests whose Git
+commit identity is not linked to a GitHub account. See the
+[GitHub contributors graph](https://github.com/ludwig-framework/ludwig/graphs/contributors)
+for automatically calculated commit statistics.
 
-### Community Support
-- Help others in GitHub Issues
-- Answer questions in Discussions
-- Create educational content
+If you have contributed and are missing from this list, please let us know in
+[GitHub Discussions](https://github.com/ludwig-framework/ludwig/discussions)
+or propose a correction in a pull request.
 
-### Bug Reports
-- Submit detailed bug reports with reproduction steps
-- Help verify and test fixes
+## Get involved
 
----
+- Start with [good first issues](https://github.com/ludwig-framework/ludwig/labels/good%20first%20issue).
+- Follow the [contributing guide](CONTRIBUTING.md) to set up and test your changes.
+- Use [GitHub Issues](https://github.com/ludwig-framework/ludwig/issues) to report
+  reproducible problems or suggest improvements.
+- For security reports, follow [SECURITY.md](SECURITY.md).
 
-## Recognition Levels
+All contributions are reviewed before merging. Maintainer and reviewer
+permissions are granted separately based on trust, experience, and project needs,
+not automatically based on a number of merged pull requests.
 
-### First-time Contributor
-- First merged PR
-- Welcome to the Ludwig community!
+## Special thanks
 
-### Regular Contributor  
-- 5+ merged PRs
-- Ongoing community involvement
+Ludwig draws inspiration from Laravel's web framework and CLI patterns,
+C#/.NET's application architecture, the Arduino embedded development ecosystem,
+and the Python community.
 
-### Core Contributor
-- 25+ merged PRs
-- Significant feature contributions
-- Code review privileges
-
-### Maintainer
-- Repository maintenance access
-- Release management
-- Community leadership
-
----
-
-## Contributor Stats
-
-- **Total Contributors**: TBD
-- **Code Contributors**: TBD  
-- **Documentation Contributors**: TBD
-- **Countries Represented**: TBD
-- **Languages Supported**: TBD
-
----
-
-## Contributor Perks
-
-### All Contributors
-- Name listed in this file
-- Shoutout in release notes
-- Ludwig community Discord access
-
-### Regular Contributors (5+ PRs)
-- Ludwig sticker pack
-- Priority support
-- Early access to new features
-
-### Core Contributors (25+ PRs)
-- Ludwig t-shirt
-- Video call with maintainers
-- Input on roadmap decisions
-
-### Maintainers
-- Ludwig hoodie
-- Conference speaking opportunities
-- Project leadership responsibilities
-
----
-
-## Special Thanks
-
-### Inspiration & References
-- **Laravel** - Web framework patterns and Artisan CLI inspiration
-- **C#/.NET** - Desktop development patterns and architecture
-- **Arduino** - Embedded systems approach and simplicity
-- **Python** - Syntax inspiration and developer experience
-
-### Tools & Services
-- **GitHub** - Repository hosting and collaboration
-- **GitHub Actions** - Continuous integration
-- **Python** - Core language implementation
-- **VS Code** - Development environment
-
----
-
-## 📞 Get In Touch
-
-Interested in contributing? We'd love to have you!
-
-- Email: contributors@ludwig-platform.com
-- GitHub Discussions: [Ludwig Discussions](https://github.com/NanaBright/ludwig/discussions)
-- Twitter: [@LudwigPlatform](https://twitter.com/LudwigPlatform)
-
----
-
-*This file is updated regularly. If you've contributed and don't see your name, please open an issue!*
-
-**Together, we're building the future of development platforms!**
+Thank you for helping Ludwig grow.
