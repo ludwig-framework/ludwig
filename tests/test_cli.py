@@ -95,3 +95,17 @@ def test_generated_requirements_point_to_ludwig_framework(tmp_path):
         assert "ludwig" not in requirements
         if template in ("assistant", "vision", "chatbot"):
             assert "openai" in requirements
+
+
+def test_new_project_with_cp1252_stdout(tmp_path, monkeypatch):
+    """Windows pipes can use a code page that cannot encode a check mark."""
+    monkeypatch.setenv("PYTHONIOENCODING", "cp1252")
+    result = subprocess.run(
+        [sys.executable, "-m", "ludwig.cli", "new", "example"],
+        cwd=tmp_path,
+        capture_output=True,
+        encoding="cp1252",
+    )
+    assert result.returncode == 0, result.stderr
+    assert "Created project: example" in result.stdout
+    assert (tmp_path / "example" / "app.py").is_file()
