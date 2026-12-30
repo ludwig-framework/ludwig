@@ -46,6 +46,31 @@ jobs:
         python -m ludwig.cli new test-project --template basic
         test -f test-project/app.py
 
+  wheel-test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Build wheel
+      run: python -m pip wheel --no-deps . -w dist
+
+    - name: Test installed wheel outside the checkout
+      working-directory: ${{ runner.temp }}
+      run: |
+        python -m venv wheel-env
+        wheel-env/bin/python -m pip install "$GITHUB_WORKSPACE"/dist/*.whl
+        wheel-env/bin/python - <<'PY'
+        from importlib.metadata import version
+        import ludwig
+
+        assert version("ludwig-framework") == ludwig.__version__
+        PY
+        wheel-env/bin/ludwig version
+
   platform-test:
     runs-on: ${{ matrix.os }}
     strategy:
