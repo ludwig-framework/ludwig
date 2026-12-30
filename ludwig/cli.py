@@ -95,11 +95,11 @@ def create_project(name: str, template: str):
     code = templates.get(template, TEMPLATE_BASIC)
     
     # Write main file
-    with open(os.path.join(name, "app.py"), "w") as f:
+    with open(os.path.join(name, "app.py"), "w", encoding="utf-8") as f:
         f.write(code)
     
     # Write requirements.txt
-    with open(os.path.join(name, "requirements.txt"), "w") as f:
+    with open(os.path.join(name, "requirements.txt"), "w", encoding="utf-8") as f:
         # Until the distribution is published on PyPI, install from the source repository.
         f.write("ludwig-framework @ git+https://github.com/ludwig-framework/ludwig.git@main\n")
         
@@ -113,7 +113,7 @@ def create_project(name: str, template: str):
             f.write("SpeechRecognition\n")
     
     # Write README
-    with open(os.path.join(name, "README.md"), "w") as f:
+    with open(os.path.join(name, "README.md"), "w", encoding="utf-8") as f:
         f.write(f"# {name}\n\n")
         f.write(f"A Ludwig `{template}` project.\n\n")
         f.write("## Getting Started\n\n")

@@ -2,7 +2,6 @@
 """Compile CLI templates and cover the APIs they use."""
 
 import ast
-import builtins
 import subprocess
 
 import pytest
@@ -45,17 +44,7 @@ def test_all_cli_templates_parse():
         "led",
     ],
 )
-def test_generated_projects_parse(tmp_path, template, monkeypatch):
-    original_open = builtins.open
-
-    def utf8_open(*args, **kwargs):
-        mode = args[1] if len(args) > 1 else kwargs.get("mode", "r")
-        if "w" in mode and "encoding" not in kwargs and len(args) <= 3:
-            kwargs["encoding"] = "utf-8"
-        return original_open(*args, **kwargs)
-
-    monkeypatch.setattr(builtins, "open", utf8_open)
-
+def test_generated_projects_parse(tmp_path, template):
     project_path = tmp_path / template
     create_project(str(project_path), template)
 
@@ -70,8 +59,11 @@ def test_generated_projects_parse(tmp_path, template, monkeypatch):
     )
 
     app_code = app_path.read_text(encoding="utf-8")
-    readme_path.read_text(encoding="utf-8")
-    requirements_path.read_text(encoding="utf-8")
+    readme = readme_path.read_text(encoding="utf-8")
+    requirements = requirements_path.read_text(encoding="utf-8")
+
+    assert f"A Ludwig `{template}` project." in readme
+    assert "ludwig-framework" in requirements
 
     ast.parse(app_code)
 
