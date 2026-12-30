@@ -122,7 +122,7 @@ def create_project(name: str, template: str):
         f.write("python app.py\n")
         f.write("```\n")
     
-    print(f"✓ Created project: {name}")
+    print(f"Created project: {name}")
     print(f"  Template: {template}")
     print()
     print("Next steps:")

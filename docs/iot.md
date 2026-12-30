@@ -15,6 +15,87 @@ Ludwig works on multiple platforms with automatic fallback:
 
 When hardware isn't available, Ludwig runs in simulation mode so you can develop and test anywhere.
 
+## Tutorial: Weather Station Without Hardware
+
+Try the CLI's weather-station template on a desktop or laptop with Python
+3.10 or newer. You do not need a Raspberry Pi, Arduino, GPIO sensors, an AI
+API key, or a cloud account. Use a fresh virtual environment so no optional
+hardware drivers are installed.
+
+### 1. Install Ludwig and generate the project
+
+From a terminal in a writable directory:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install "ludwig-framework @ git+https://github.com/ludwig-framework/ludwig.git@main"
+ludwig version
+ludwig new weather-demo --template weather-station
+cd weather-demo
+```
+
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1` instead
+of `source .venv/bin/activate`. Use `python3` to create the environment if
+your system does not provide the `python` command outside it.
+
+The current distribution is `ludwig-framework` from GitHub; the package named
+`ludwig` on PyPI is a different project. Installation needs an Internet
+connection and Git. The generated project includes `app.py`, `README.md`
+and `requirements.txt`. Choose a new project directory to avoid overwriting
+existing files. You can skip the CLI's suggested
+`pip install -r requirements.txt` because Ludwig is already installed in
+this environment. The remaining steps work offline.
+
+### 2. Start the local dashboard
+
+For local-only testing, change the last line in the generated `app.py`
+from `app.run(port=8000)` to:
+
+```python
+app.run(host="127.0.0.1", port=8000)
+```
+
+This keeps the development server on your computer rather than binding it
+to every network interface. The template uses the same port in the next
+steps; if 8000 is occupied, choose another free port and update the URLs
+to match.
+
+With the virtual environment still active, run:
+
+```bash
+python app.py
+```
+
+The server should print `Web server at http://127.0.0.1:8000`. Open
+[http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser. The dashboard
+shows temperature in degrees Celsius and humidity as a percentage and
+refreshes every five seconds.
+
+### 3. Inspect the simulated readings
+
+Open [http://127.0.0.1:8000/readings](http://127.0.0.1:8000/readings) in
+your browser, or in a second terminal run:
+
+```bash
+curl http://127.0.0.1:8000/readings
+```
+
+Example JSON from a local test (simulated, not actual weather):
+
+```json
+{"temperature": 24.8, "humidity": 61.7}
+```
+
+The DHT sensor implementation falls back to random simulated values when
+the hardware driver is absent: roughly 20–30 °C and 40–70% relative
+humidity. Values can change with each request. These are generated test
+values, not measurements or weather forecasts.
+
+Keep the server terminal open while using the dashboard. To stop it,
+press Ctrl+C in that terminal. A final `KeyboardInterrupt` traceback can
+appear during shutdown; that is expected. Run `deactivate` when finished.
+
 ## GPIO Basics
 
 ### Pin Control

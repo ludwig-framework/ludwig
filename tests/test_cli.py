@@ -4,6 +4,7 @@ Tests for Ludwig CLI
 
 import pytest
 import subprocess
+import sys
 import tempfile
 import os
 import shutil
@@ -15,22 +16,24 @@ class TestCLI:
     def test_version(self):
         """Test ludwig version command."""
         result = subprocess.run(
-            ["python", "-m", "ludwig.cli", "version"],
+            [sys.executable, "-m", "ludwig.cli", "version"],
             capture_output=True,
             text=True,
+            check=True,
         )
-        assert "Ludwig" in result.stdout or result.returncode == 0
+        assert "Ludwig" in result.stdout
     
     def test_new_project_basic(self):
         """Test creating basic project."""
         with tempfile.TemporaryDirectory() as tmpdir:
             project_path = os.path.join(tmpdir, "test-project")
             
-            result = subprocess.run(
-                ["python", "-m", "ludwig.cli", "new", project_path, "--template", "basic"],
+            subprocess.run(
+                [sys.executable, "-m", "ludwig.cli", "new", project_path, "--template", "basic"],
                 capture_output=True,
                 text=True,
                 cwd=tmpdir,
+                check=True,
             )
             
             # Check app.py created
@@ -43,11 +46,12 @@ class TestCLI:
         with tempfile.TemporaryDirectory() as tmpdir:
             project_path = os.path.join(tmpdir, "api-project")
             
-            result = subprocess.run(
-                ["python", "-m", "ludwig.cli", "new", project_path, "--template", "api"],
+            subprocess.run(
+                [sys.executable, "-m", "ludwig.cli", "new", project_path, "--template", "api"],
                 capture_output=True,
                 text=True,
                 cwd=tmpdir,
+                check=True,
             )
             
             assert os.path.exists(os.path.join(project_path, "app.py"))
@@ -63,11 +67,12 @@ class TestCLI:
         with tempfile.TemporaryDirectory() as tmpdir:
             project_path = os.path.join(tmpdir, "robot-project")
             
-            result = subprocess.run(
-                ["python", "-m", "ludwig.cli", "new", project_path, "--template", "robot"],
+            subprocess.run(
+                [sys.executable, "-m", "ludwig.cli", "new", project_path, "--template", "robot"],
                 capture_output=True,
                 text=True,
                 cwd=tmpdir,
+                check=True,
             )
             
             assert os.path.exists(os.path.join(project_path, "app.py"))
@@ -90,3 +95,17 @@ def test_generated_requirements_point_to_ludwig_framework(tmp_path):
         assert "ludwig" not in requirements
         if template in ("assistant", "vision", "chatbot"):
             assert "openai" in requirements
+
+
+def test_new_project_with_cp1252_stdout(tmp_path, monkeypatch):
+    """Windows pipes can use a code page that cannot encode a check mark."""
+    monkeypatch.setenv("PYTHONIOENCODING", "cp1252")
+    result = subprocess.run(
+        [sys.executable, "-m", "ludwig.cli", "new", "example"],
+        cwd=tmp_path,
+        capture_output=True,
+        encoding="cp1252",
+    )
+    assert result.returncode == 0, result.stderr
+    assert "Created project: example" in result.stdout
+    assert (tmp_path / "example" / "app.py").is_file()

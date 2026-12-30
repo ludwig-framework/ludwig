@@ -3,6 +3,7 @@
 
 import ast
 import subprocess
+import sys
 
 import pytest
 
@@ -123,12 +124,11 @@ def test_app_sunset_normalizes_to_clock_time():
 
 def test_cli_version():
     result = subprocess.run(
-        ["python", "-m", "ludwig.cli", "version"],
+        [sys.executable, "-m", "ludwig.cli", "version"],
         capture_output=True,
         text=True,
-        check=False,
+        check=True,
     )
-    assert result.returncode == 0
     assert "Ludwig" in result.stdout
 
 
