@@ -87,7 +87,10 @@ jobs:
         python-version: '3.11'
         
     - name: Install
-      run: pip install -e .
+      run: python -m pip install -e ".[dev]"
         
     - name: Test imports
       run: python -c "from ludwig import App; print('OK')"
+
+    - name: Run CLI tests
+      run: python -m pytest tests/test_cli.py
