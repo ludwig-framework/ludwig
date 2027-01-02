@@ -1,10 +1,11 @@
+
 """Compile CLI templates and cover the APIs they use."""
 
 import ast
-import os
 import subprocess
 import sys
-import tempfile
+
+import pytest
 
 from ludwig.ai import Assistant
 from ludwig.cli import create_project
@@ -25,20 +26,47 @@ def test_all_cli_templates_parse():
         ast.parse(code)
 
 
-def test_generated_projects_parse():
-    with tempfile.TemporaryDirectory() as tmpdir:
-        for template in (
-            "basic",
-            "api",
-            "chatbot",
-            "door-lock",
-            "led",
-            "weather-station",
-        ):
-            path = os.path.join(tmpdir, template)
-            create_project(path, template)
-            with open(os.path.join(path, "app.py")) as f:
-                ast.parse(f.read())
+@pytest.mark.parametrize(
+    "template",
+    [
+        "basic",
+        "api",
+        "web",
+        "robot",
+        "alarm",
+        "smart-home",
+        "garden",
+        "assistant",
+        "vision",
+        "dashboard",
+        "chatbot",
+        "weather-station",
+        "door-lock",
+        "led",
+    ],
+)
+def test_generated_projects_parse(tmp_path, template):
+    project_path = tmp_path / template
+    create_project(str(project_path), template)
+
+    app_path = project_path / "app.py"
+    readme_path = project_path / "README.md"
+    requirements_path = project_path / "requirements.txt"
+
+    assert app_path.is_file(), f"{template} did not generate app.py"
+    assert readme_path.is_file(), f"{template} did not generate README.md"
+    assert requirements_path.is_file(), (
+        f"{template} did not generate requirements.txt"
+    )
+
+    app_code = app_path.read_text(encoding="utf-8")
+    readme = readme_path.read_text(encoding="utf-8")
+    requirements = requirements_path.read_text(encoding="utf-8")
+
+    assert f"A Ludwig `{template}` project." in readme
+    assert "ludwig-framework" in requirements
+
+    ast.parse(app_code)
 
 
 def test_assistant_ask_alias():
