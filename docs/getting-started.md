@@ -20,6 +20,40 @@ cd ludwig
 pip install -e .
 ```
 
+### Windows PowerShell
+
+Start in an empty folder with Python 3.10 or newer and Git on your PATH.
+Check both versions, then create a virtual environment. Calling the executables
+in `.venv\Scripts` directly lets you skip activation.
+
+```powershell
+python --version
+git --version
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install "ludwig-framework @ git+https://github.com/ludwig-framework/ludwig.git@main"
+.\.venv\Scripts\ludwig.exe new my-api --template api
+Set-Location my-api
+..\.venv\Scripts\python.exe -X utf8 -c "from app import app; app.run(host='127.0.0.1')"
+```
+
+The last command starts the generated app on this computer only. Leave it
+running and open a second PowerShell window to request the list of items.
+
+```powershell
+$r = Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8000/api/items
+$r.StatusCode
+$r.Content
+```
+
+A new project returns HTTP 200 and an empty JSON array.
+
+```text
+200
+[]
+```
+
+Press **Ctrl+C** in the first window to stop the server.
+
 ### Optional Dependencies
 
 ```bash
